@@ -1,0 +1,1 @@
+List(${OUT}/jvm/scala-3.9.0/hello-scala/hello-scala_3-0.1.0-SNAPSHOT.jar>sha256-1144e1ccfae69181bb4771f5a1ee9b630fd0ae47e64f9281fe672c1ee9249684/3212, ${CSR_CACHE}/https/repo1.maven.org/maven2/org/scala-lang/scala3-library_3/3.9.0/scala3-library_3-3.9.0.jar, ${CSR_CACHE}/https/repo1.maven.org/maven2/org/scala-lang/scala-library/3.9.0/scala-library-3.9.0.jar)

@@ -1,0 +1,16 @@
+[0m[[0m[0mdebug[0m] [0m[0m> Exec(sbtStashOnFailure, None, None)[0m
+[0m[[0m[0mdebug[0m] [0m[0m> Exec(sbtMapExec 26408cfe-dcf7-42d3-90b2-81bf4d5cdb6a __104bbbd0-5d41-4151-9f1f-86ee3fe04f70, None, None)[0m
+[0m[[0m[0mdebug[0m] [0m[0m> Exec(run, Some(__104bbbd0-5d41-4151-9f1f-86ee3fe04f70), Some(CommandSource(network-2)))[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/logMessage, {"type":4,"message":"Processing sbt/exec"})[0m
+[0m[[0m[0mdebug[0m] [0m[0mEvaluating tasks: Compile / run[0m
+[0m[[0m[0mdebug[0m] [0m[0mRunning task... Cancel: Signal, check cycles: false, forcegc: true[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/taskStart, {"taskId":{"id":"2","parents":[]},"eventTime":1789158781871,"message":"Compiling hello-scala","dataKind":"compile-task","data":{"target":{"uri":"file:/C:/Users/timur/func-prog/hello-scala/#hello-scala/Compile"}}})[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/taskFinish, {"taskId":{"id":"2","parents":[]},"eventTime":1789158781899,"message":"Compiled hello-scala","status":1,"dataKind":"compile-report","data":{"target":{"uri":"file:/C:/Users/timur/func-prog/hello-scala/#hello-scala/Compile"},"errors":0,"warnings":0,"time":28,"noOp":true}})[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, sbt/clientJob, {"runInfo":{"jvm":true,"jvmRunInfo":{"args":[],"classpath":[{"path":"file:///C:/Users/timur/func-prog/hello-scala/target/bg-jobs/sbt_7b4ba156/job-2/target/739bc4ab/2d2b7017/hello-scala_3-0.1.0-SNAPSHOT.jar","digest":""},{"path":"file:///C:/Users/timur/func-prog/hello-scala/target/bg-jobs/sbt_7b4ba156/target/33df65f1/4fcc40ef/scala3-library_3-3.9.0.jar","digest":""},{"path":"file:///C:/Users/timur/func-prog/hello-scala/target/bg-jobs/sbt_7b4ba156/target/25bb2013/ca1781bc/scala-library-3.9.0.jar","digest":""}],"mainClass":"hello","connectInput":true,"javaHome":"file:///C:/Program%20Files/Java/jdk-26.0.2.1","workingDirectory":"file:///C:/Users/timur/func-prog/hello-scala","jvmOptions":[],"environmentVariables":{},"inputs":[],"outputs":[]},"windowTitle":"sbt run: default % hello-scala % 0.1.0-SNAPSHOT"}})[0m
+[0m[[0m[0mdebug[0m] [0m[0m> Exec(sbtCompleteExec 26408cfe-dcf7-42d3-90b2-81bf4d5cdb6a, None, None)[0m
+[0m[[0m[0mdebug[0m] [0m[0m> Exec(resumeFromFailure, None, None)[0m
+[0m[[0m[0mdebug[0m] [0m[0m> Exec(sbtPopOnFailure, None, None)[0m
+[0m[[0m[0mdebug[0m] [0m[0m> Exec(sbtReportResult 26408cfe-dcf7-42d3-90b2-81bf4d5cdb6a, Some(26408cfe-dcf7-42d3-90b2-81bf4d5cdb6a), Some(CommandSource(network-2)))[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, build/logMessage, {"type":4,"message":"Processing sbt/exec"})[0m
+[0m[[0m[0mdebug[0m] [0m[0m> Exec(shell, None, None)[0m
+[0m[[0m[0mdebug[0m] [0m[0mjsonRpcNotify: JsonRpcNotificationMessage(2.0, shutdown, [false,null])[0m
