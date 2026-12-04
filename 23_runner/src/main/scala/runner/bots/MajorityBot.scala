@@ -12,14 +12,12 @@ class MajorityBot(val bots: List[CyberBot]) extends CyberBot:
 
   override def name: String = "MajorityEnsembleBot"
 
-  // Поріг екстреного backpressure (налаштуйте за результатами benchmark)
-  private val CriticalBudgetNanos: Long = 150_000L
+  private val CriticalBudgetNanos: Long = 150000L
 
   override def decide(observation: Observation): Action =
     observation.upcoming.headOption match
       case None => Action.KeepRunning
       case Some(firstSlice) =>
-        // Швидкий контур при критично малому бюджеті часу
         if observation.timeBudgetNanos <= CriticalBudgetNanos then
           PhysicsBot.safeActions(firstSlice, observation.hero.lane)
             .headOption
@@ -27,7 +25,6 @@ class MajorityBot(val bots: List[CyberBot]) extends CyberBot:
         else
           val lane = observation.hero.lane
 
-          // 1. Збір голосів і 2. Safety Veto до підрахунку
           val safeVotes: List[(CyberBot, Action)] =
             bots
               .map(bot => (bot, bot.decide(observation)))
@@ -44,10 +41,8 @@ class MajorityBot(val bots: List[CyberBot]) extends CyberBot:
             val (topAction, maxVotes) = counts.maxBy(_._2)
 
             if maxVotes >= 2 then
-              // Мажоритарна перемога серед безпечних дій (2:1 або 3:0)
               topAction
             else
-              // Нічия (1:1:1 або 1:1 після вето) — пріоритет StrategicBot -> ReflexBot -> інші
               safeVotes.minBy((bot, _) => safetyPriority(bot))._2
 
   private def safetyPriority(bot: CyberBot): Int =
