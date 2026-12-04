@@ -1,22 +1,23 @@
 package runner.bots
 
 import runner.*
-import scala.util.Random
 
-/**
- * Жадібний бот-збирач монет (поки що на випадковій моделі моторики).
- * Студенти замінюють цю реалізацію на пошук найближчої монети в Лекції 3.
- */
 class GreedyBot(seed: Long = 101L) extends CyberBot:
-  private val rng = new Random(seed)
-
   override def name: String = "GreedyBot"
 
   override def decide(observation: Observation): Action =
-    val hero = observation.hero
-    val safeLateral = hero.lane match
-      case Lane.Left   => List(Action.KeepRunning, Action.Jump, Action.Duck, Action.MoveRight)
-      case Lane.Right  => List(Action.KeepRunning, Action.Jump, Action.Duck, Action.MoveLeft)
-      case Lane.Center => List(Action.KeepRunning, Action.Jump, Action.Duck, Action.MoveLeft, Action.MoveRight)
+    observation.upcoming match
+      case Nil => Action.KeepRunning
+      case head :: tail => val nextSliceOpt = tail.headOption
+        val scoredActions: List[(Action, (Int, Int))] = PhysicsBot.safeActions(head, observation.hero.lane).flatMap { action =>
+          PhysicsBot.nextState(observation.hero.lane, action).map { (nextLane, nextStance) =>
+            val immediateCoins = PhysicsBot.coinReward(head, nextLane, nextStance)
+            val nextLanePotential = nextSliceOpt.map(s => laneCoins(s, nextLane)).getOrElse(0)
+            action -> (immediateCoins, nextLanePotential)
+          }
+        }
 
-    safeLateral(rng.nextInt(safeLateral.length))
+        scoredActions.maxByOption(_._2).map(_._1).getOrElse(Action.KeepRunning)
+
+  private def laneCoins(slice: TunnelSlice, lane: Lane): Int =
+    Height.values.toList.flatMap(h => slice.coinAt(lane, h)).sum

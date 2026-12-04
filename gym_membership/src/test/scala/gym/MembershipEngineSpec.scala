@@ -66,7 +66,7 @@ class MembershipEngineSpec extends AnyFunSuite:
       ActivateMembership(d(5, 1), totalVisits = 2, guestVisits = 0),
       CheckIn(d(5, 2)),
       CheckIn(d(5, 3)),
-      CheckIn(d(5, 4)) // 3-й візит при пакеті на 2 заняття
+      CheckIn(d(5, 4))
     )
 
     assert(MembershipEngine.processEvents(events) == Left(NoVisitsRemaining))
